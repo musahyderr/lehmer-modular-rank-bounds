@@ -1,6 +1,6 @@
 # Mahler measure from sparse polynomial relations
 
-**Syed Musa Hyder** (Independent Researcher, Hyderabad, India)
+**Syed Musa Hyder** (Independent Researcher, Hyderabad, India) · [ORCID iD 0009-0005-4038-0305](https://orcid.org/0009-0005-4038-0305)
 
 [Paper (PDF)](paper1.pdf) · [LaTeX source](paper1.tex) · [Verification script](verify.py)
 
