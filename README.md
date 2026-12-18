@@ -1,32 +1,32 @@
 # Mahler measure from sparse polynomial relations
 
-Syed Musa Hyder · December 2026 · [Paper 1 (PDF)](paper1.pdf)
+**Syed Musa Hyder** (Independent Researcher, Hyderabad, India)
 
-Let P be monic and irreducible over the integers with M(P) > 1. Write d for its degree and take A ≥ 1. The span is the difference of the extreme exponents with nonzero coefficients.
+[Paper (PDF)](paper1.pdf) · [LaTeX source](paper1.tex) · [Verification script](verify.py)
 
-| Result | Hypothesis | Conclusion |
-| --- | --- | --- |
-| A | P divides a k-term integer polynomial of span ≤ Ad | A log M(P) ≥ 1/(3025 k²) |
-| B | P divides a nonzero reduction modulo q ≥ 2 of span ≤ Ad with at most seven terms | A log M(P) > 10⁻¹² |
-| B8 | Same modular hypothesis with at most eight terms | A log M(P) > 10⁻²⁰ |
-| C | The conjugates generate a group of rank r ≥ 3 modulo torsion | log M(P) > 27/(16384 r^(9/4)) |
+## Results
 
-The rank estimate requires no Galois hypothesis on the root field. **The unrestricted Lehmer conjecture remains open.** Neither bounded sparse relations nor bounded rank are established in general.
+Let $P$ be a monic irreducible integer polynomial of degree $d$ with $M(P)>1$, and let $A \ge 1$. The span of a polynomial is the difference between its largest and smallest exponents with nonzero coefficients.
+
+- **Theorem A (exact divisibility).** If $P$ divides an integer polynomial with $k \ge 1$ nonzero terms and span at most $Ad$, then $A\log M(P) \ge 1/(3025k^2)$.
+- **Theorems B and B8 (modular divisibility).** Let $q \ge 2$ be an integer. Suppose $P$ divides $F$ modulo $q$ and the reduction of $F$ is nonzero with span at most $Ad$. With at most seven surviving terms, $A\log M(P)>10^{-12}$. With at most eight, $A\log M(P)>10^{-20}$.
+- **Period-3 corollary.** If the interior coefficients of $P$ repeat with period three modulo some integer $q \ge 2$, then $\log M(P)>5\times 10^{-21}$.
+- **Theorem C (multiplicative rank).** If the roots of $P$ generate a multiplicative group of rank $r \ge 3$ modulo torsion, then $\log M(P)>27/(16384r^{9/4})$. The root field need not be Galois.
+
+**The unrestricted Lehmer conjecture remains open.**
+
+## Methodology
+
+The author directed the problem formulation, choice of assumptions, and research design. ChatGPT and Gemini assisted with proof exploration, independent adversarial checks of the arguments, and development of the verification script. The script independently certifies all numerical inequalities in the modular certificates using exact integer and rational arithmetic.
 
 ## Reproduction
 
-From the repository root, use Python 3.8 or newer with assertions enabled and a full TeX Live installation. The verifier requires only the Python standard library.
+Run from the repository root with Python 3.8 or later and assertions enabled. The script uses only the standard library.
 
-~~~sh
+```sh
 python3 verify.py
-pdflatex -halt-on-error -interaction=nonstopmode paper1.tex
-pdflatex -halt-on-error -interaction=nonstopmode paper1.tex
-~~~
+```
 
-The expected leaf counts are 1321 for B, 294 for B8 case W and 50 for B8 case R. Appendix A explains the exact integer and rational arithmetic. The bibliography and polynomial data are embedded in the LaTeX source.
+## License
 
-## Scope of verification
-
-ChatGPT and Gemini assisted in developing, drafting and auditing the arguments. The verifier checks the finite certificates, coefficient patterns and numerical margins. It does not formally verify the full proofs. AI review does not constitute independent mathematical peer review.
-
-The code is MIT licensed. The paper and its LaTeX source are licensed under CC BY 4.0. See [LICENSE](LICENSE).
+The paper, LaTeX source, and README are licensed under CC BY 4.0. The verification script is licensed under MIT. See [LICENSE](LICENSE).
