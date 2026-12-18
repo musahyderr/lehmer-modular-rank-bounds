@@ -53,10 +53,11 @@ $A\log M(P)\ge 1/(3025k^2)$. If the divisibility holds modulo an
 arbitrary integer $q\ge2$ and the reduction has between one and seven
 terms of span at most $Ad$, then $A\log M(P)>10^{-12}$.
 For up to eight terms we obtain $A\log M(P)>10^{-20}$ by averaging
-signed lifts and their reflections. For algebraic units whose
-conjugates generate a group of multiplicative rank $r\ge3$ we prove
+signed lifts and their reflections. If the roots of $P$
+generate a group of multiplicative rank $r\ge3$ we prove
 $\log M(P)>27/(16384r^{9/4})$ without assuming the root field is
-Galois. We give exact arithmetic certificates for the modular bounds.
+Galois. The non-unit case follows from $M(P)\ge |P(0)|\ge2$.
+We give exact arithmetic certificates for the modular bounds.
 The unrestricted Lehmer conjecture remains open.
 \end{abstract}
 
@@ -164,6 +165,19 @@ three terms. It is irreducible since after replacing $X$ by $X-1$
 it is Eisenstein at $3$.
 The uniform estimate does not improve all the parameter-specific
 constants of \cite{JT}.
+
+\paragraph{Corollary (period three).}
+Let $P=\sum_{j=0}^d a_j X^j$ be monic and irreducible in $\Z[X]$
+with $M(P)>1$. If $a_{j+3}\equiv a_j\pmod q$ for $1\le j\le d-4$
+and some integer $q\ge2$, then $\log M(P)>5\cdot10^{-21}$.
+\begin{proof}
+For $d\ge3$, the coefficient of $X^j$ in $(X^3-1)P$ vanishes
+modulo $q$ for $4\le j\le d-1$. Only exponents in
+$\{0,1,2,3\}\cup\{d,d+1,d+2,d+3\}$ can survive. The leading
+coefficient is one and the span is at most $d+3\le2d$.
+Apply Theorem~\ref{B8} with $A=2$. For $d\le2$ apply
+Theorem~\ref{B} directly to $F=P$ with $A=1$.
+\end{proof}
 
 The rank argument combines the field reduction in \cite{J} with
 Amoroso--Viada \cite{AV} and Voutier \cite{V}. Only the proof in
@@ -328,7 +342,8 @@ whose mean is $2h(\beta)$ by the unit condition.
 \begin{prop}\label{angular}
 For every integer $n$, write $S_n=\av_j z_j^n$.
 If $x\le1$, then $|S_n|\le53\sqrt{x}$ for $1\le n\le Ad$.
-If $x\le10^{-12}$, then for every real $1\le B\le8$,
+If $x\le10^{-12}$ and a real $B\ge1$ satisfies
+$Bx\le8\cdot10^{-12}$, then
 \begin{equation}\label{sharp}
  |S_n|\le7\sqrt{Bx}\qquad(1\le n\le BAd).
 \end{equation}
@@ -346,7 +361,8 @@ Taking $B=1$ gives $2x+\sqrt{2464x}\le53\sqrt x$.
 For $x\le10^{-12}$ Proposition~\ref{height} gives
 $m^{-3/4}\le615\cdot10^{-12}<10^{-9}$, hence $m>10^{12}$.
 Now $(1+\log m)/m^{1/4}<0.029$, so the preceding bound improves
-to $0.029\cdot615x=17.835x$. The claim follows from
+to $0.029\cdot615x=17.835x\le17.835Bx$ since $B\ge1$.
+Under the stated restriction on $Bx$, Lemma~\ref{fold} now gives
 $2Bx+\sqrt{39.67Bx}\le7\sqrt{Bx}$ for $Bx\le8\cdot10^{-12}$.
 \end{proof}
 
@@ -607,11 +623,11 @@ $g$ times a nonzero power of an extreme coefficient of $U$.
 The span is at most $18D\le36Ad$. By padding two multisets of
 exponents with the same repeated element to size nine, the support
 size is at most $\binom{16}{9}^2=11440^2$. If $g(T)=0$,
-Lemma~\ref{energy} and \eqref{sharp} at $36A$ give
+Lemma~\ref{energy} and \eqref{sharp} with $B=36$ give
 \[
  1/11440^2\le7\sqrt{36x}+72x<4.21\cdot10^{-9},
 \]
-a contradiction. Here $36x\le10^{-12}$.
+a contradiction. Here $14x\le36x\le3.6\cdot10^{-19}<8\cdot10^{-12}$.
 The norms of $g(T)$ are therefore nonzero integers.
 As in Lemma~\ref{transfer}, with $R=16$,
 \[
@@ -625,7 +641,7 @@ weight, Lemma~\ref{two} gives
 \]
 The coefficient absolute sum of $U$ is at most $16$.
 Thus that of $Q_*(U)$ is at most $34000$, and all frequencies have
-modulus at most $7D$. By \eqref{sharp} at $14A$ the mean differs
+modulus at most $7D$. By \eqref{sharp} with $B=14$ the mean differs
 from the constant term by at most
 $34000\cdot7\sqrt{14x}<9\cdot10^{-5}$. This proves the claim.
 \end{proof}
@@ -941,6 +957,15 @@ $\max(0,\max_p r_p-1)(d\log2+n\eta)$. The index estimate supplies
 no lower bound forcing many large values of $r_p$.
 
 \newpage
+\section*{Acknowledgements and methodology}
+The author used ChatGPT and Gemini for proof exploration and for
+independent adversarial checks of the proposed arguments.
+The same AI-assisted workflow supported development of the verification
+script.
+The standalone script \texttt{verify.py} independently certifies the
+numerical inequalities in the modular certificates using exact integer
+and rational arithmetic.
+
 \begin{thebibliography}{BDM}
 \bibitem{BDM} P. Borwein, E. Dobrowolski and M. J. Mossinghoff,
 Lehmer's problem for polynomials with odd coefficients,
